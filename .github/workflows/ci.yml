@@ -26,11 +26,10 @@ jobs:
             LICENSE \
             llms.txt \
             llms-full.txt \
-            docs/architecture-and-data-model.md \
+            docs/architecture.md \
             docs/qualification-prompts.md \
-            docs/crm-field-mappings.md \
-            docs/follow-up-sequences.md \
-            docs/implementation-checklist.md
+            docs/crm-field-mapping.md \
+            docs/follow-up-patterns.md
           do
             if [ ! -s "$file" ]; then
               echo "Missing or empty: $file"
