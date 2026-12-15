@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Verify documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Verify required documentation files
+        run: |
+          set -eu
+          for file in \
+            README.md \
+            ROADMAP.md \
+            LICENSE \
+            llms.txt \
+            llms-full.txt \
+            docs/architecture.md \
+            docs/qualification-prompts.md \
+            docs/crm-field-mapping.md \
+            docs/follow-up-patterns.md
+          do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty: $file"
+              exit 1
+            fi
+          done
+          echo "All required documentation files are present and non-empty."
